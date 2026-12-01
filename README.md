@@ -19,7 +19,7 @@
 说“从零教我”“我是小白”，或者说旧名字“零基础教学 skill”，都不会触发。启用后在本次对话中一直有效，直到你说停止，或点名另一个教学 skill（由后点名的接手）。
 
 - **考试教学：** 讲卷子时一题一节，结构是“原题 → 要用到的知识 → 一步步解 → 答案（对照参考答案）”。按课件做学习文档时一章一份，分“会考的内容”和“剩下的部分”两部分。
-- **目标驱动教学：** 开始时先定目标，再选动手方式：“我讲、你做”或“我做、你看”。遇到报错先讲报错的意思再给改法。进度记在项目目录的 `学习进度.md` 里，下次对话接着做。
+- **目标驱动教学：** 开始时先定目标，再选动手方式：“我讲、你做”或“我做、你看”。遇到报错先讲报错的意思再给改法。进度记在打开对话的那个目录里的 `学习进度.md`，下次在同一个目录打开对话就能接着做。
 - **概念教学：** 从一个具体问题开始，画出依赖图，从最底层往上讲，最后解出开头的问题。哪一层你已经会，说“这层我会”就跳过。内容长时写成 `<概念名>-讲解.md`。
 
 ## 依赖
@@ -58,7 +58,7 @@ zero-basics-tutor/
 
 ## 安装
 
-先克隆仓库，再把三个 skill 文件夹分别链接进技能目录。
+先克隆仓库，再把三个 skill 文件夹分别链接进技能目录。下面的 `<放仓库的位置>` 要写绝对路径（例如 `/Users/你的用户名/src/zero-basics-tutor`），写相对路径的话链接会失效。技能目录里如果已经有同名文件夹，先把它移走。
 
 ```bash
 git clone https://github.com/Fingxing2025/zero-basics-tutor.git <放仓库的位置>
@@ -67,12 +67,14 @@ git clone https://github.com/Fingxing2025/zero-basics-tutor.git <放仓库的位
 Claude：
 
 ```bash
+mkdir -p ~/.claude/skills
 for s in exam-tutor goal-tutor concept-tutor; do ln -s "<放仓库的位置>/$s" ~/.claude/skills/$s; done
 ```
 
 Codex：
 
 ```bash
+mkdir -p ~/.agents/skills
 for s in exam-tutor goal-tutor concept-tutor; do ln -s "<放仓库的位置>/$s" ~/.agents/skills/$s; done
 ```
 

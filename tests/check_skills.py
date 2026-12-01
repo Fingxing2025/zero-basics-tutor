@@ -22,10 +22,30 @@ SKILLS = {
 }
 REQUIRED_PHRASES = {
     "exam-tutor":    ["讲题", "按课件做学习文档", "讲到能看懂这一处就停"],
-    "goal-tutor":    ["学习进度.md", "我讲、你做", "我做、你看", "报错", "已完成"],
-    "concept-tutor": ["依赖图", "这层我会", "-讲解.md", "Graphviz"],
+    "goal-tutor":    ["学习进度.md", "我讲、你做", "我做、你看", "报错", "已完成",
+                      # 审查 I1：未完成的进度和用户说的新目标不同
+                      "和用户这次说的目标不同",
+                      # 审查 I2：进度文件放哪和去哪找要一致
+                      "打开对话的目录",
+                      # 审查 I3：不能读写文件时的进度
+                      "不能读写文件时"],
+    "concept-tutor": ["依赖图", "这层我会", "-讲解.md", "Graphviz",
+                      # 审查 I3：不能写文件时
+                      "不能写文件时",
+                      # 审查 I4：聊天里可以分几条回复
+                      "分几条回复",
+                      # 审查 M7（上调）：整门学科的请求
+                      "一整门学科"],
 }
-FORBIDDEN_PHRASES = {"exam-tutor": ["问题阶梯"], "goal-tutor": [], "concept-tutor": []}
+FORBIDDEN_PHRASES = {
+    "exam-tutor": ["问题阶梯"],
+    # 审查 I2：不再放在“项目目录”
+    "goal-tutor": ["在项目目录放"],
+    # 审查 I4：层数不再作为写文件的条件
+    "concept-tutor": ["依赖图超过三层"],
+}
+# 审查 M2（上调）：README 安装命令要可照做
+README_REQUIRED = ["mkdir -p", "绝对路径"]
 RETIRED_NAMES = ["零基础教学 skill", "零基础教学skill"]
 SHARED_SCRIPTS = ["scripts/gen_image.py", "scripts/set_key.sh"]
 OLD_ROOT_ITEMS = ["SKILL.md", "agents", "evals", "scripts"]
@@ -128,6 +148,8 @@ def check_cross(c):
         for info in SKILLS.values():
             c.check(info["call"] in text, "README.md", f"缺少「{info['call']}」")
         c.check("零基础教学 skill" in text, "README.md", "缺少「零基础教学 skill」已拆分的说明")
+        for phrase in README_REQUIRED:
+            c.check(phrase in text, "README.md", f"安装说明缺少「{phrase}」")
         c.check("~/.claude/skills/zero-basics-tutor" not in text, "README.md",
                 "仍有旧安装路径 ~/.claude/skills/zero-basics-tutor")
 
