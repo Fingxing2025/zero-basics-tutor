@@ -1,5 +1,7 @@
 # zero-basics-tutor（零基础教学）
 
+> **已拆分：** 这个 skill 已经拆成考试教学、目标驱动教学、概念教学三个 skill，新仓库见 [zero-basics-skills](https://github.com/Fingxing2025/zero-basics-skills)。本仓库保留旧版，不再更新。
+
 给“这门课平时没学、考前要临时学会”的人用的教学 skill。也能用来学新东西。
 
 核心做法：**从一个具体问题进去，只补这个问题用到的知识，配图讲清，把问题解出来。**
