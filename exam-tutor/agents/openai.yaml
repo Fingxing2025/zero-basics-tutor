@@ -1,0 +1,4 @@
+interface:
+  display_name: "考试教学"
+  short_description: "为小测、期中、期末临时学：讲卷子、按课件做学习文档，只补用到的知识，配图讲清"
+  default_prompt: "使用 $exam-tutor 讲解我给的卷子或按课件做学习文档：一题一节，只补这道题用到的知识，陌生词就地解释，能画图就画图，答案对照参考答案。"

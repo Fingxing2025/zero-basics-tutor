@@ -1,4 +1,0 @@
-interface:
-  display_name: "零基础教学"
-  short_description: "从具体题目或问题进去，只补用到的知识，配图讲清并解出来；适合考前临时学"
-  default_prompt: "使用 $zero-basics-tutor 讲解我给的题目或主题：从具体问题进去，只补用到的知识，陌生词就地解释，能画图就画图，最后把问题解出来。"
