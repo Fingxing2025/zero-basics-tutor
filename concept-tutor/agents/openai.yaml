@@ -1,0 +1,4 @@
+interface:
+  display_name: "概念教学"
+  short_description: "彻底搞懂一个概念：从日常经验开始自底向上补齐基础，每个基础只讲用得到的那一面"
+  default_prompt: "使用 $concept-tutor 讲清我给的概念：从一个具体问题开始，画出依赖图，自底向上补齐基础，最后解出开头的问题。"
